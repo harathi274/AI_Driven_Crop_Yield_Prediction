@@ -1,0 +1,34 @@
+{
+  "best_model": "RandomForest",
+  "features": [
+    "average_rain_fall_mm_per_year",
+    "pesticides_tonnes",
+    "avg_temp",
+    "Area_enc",
+    "Item_enc",
+    "Year"
+  ],
+  "target": "hg/ha_yield",
+  "metrics": {
+    "RandomForest": {
+      "rmse": 10434.67298691214,
+      "mae": 3940.3118299811454,
+      "r2": 0.9849893404635438,
+      "cv_rmse": 11308.996611913515
+    },
+    "GradientBoosting": {
+      "rmse": 19052.09737376665,
+      "mae": 11559.280810975453,
+      "r2": 0.9499588048925535,
+      "cv_rmse": 19031.255505054192
+    },
+    "XGBoost": {
+      "rmse": 11385.360073357364,
+      "mae": 5631.1357421875,
+      "r2": 0.9821295738220215,
+      "cv_rmse": 11845.102414078148
+    }
+  },
+  "yield_unit": "hg_per_hectare",
+  "data_source": "Yield_df.csv"
+}

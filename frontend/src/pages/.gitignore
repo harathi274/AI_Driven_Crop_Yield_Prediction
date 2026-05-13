@@ -1,0 +1,57 @@
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Backend
+backend/__pycache__/
+backend/*.pyc
+backend/*.pyo
+backend/venv/
+backend/env/
+backend/.venv
+backend/history.db
+backend/ml_model.pkl
+
+# Frontend
+frontend/node_modules/
+frontend/.vite
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pids
+*.pid
+*.seed
+
+# Dependencies
+node_modules/
+venv/
+env/
+.venv/
+
+# Testing
+.pytest_cache/
+.coverage
+
+# Build files
+dist/
+build/
+*.egg-info/
