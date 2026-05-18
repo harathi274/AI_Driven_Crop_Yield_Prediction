@@ -25,6 +25,7 @@ load_dotenv()
 
 GROQ_KEY = os.getenv("GROQ_API_KEY")
 
+
 SYSTEM_PROMPT = """You are AgroBot, an expert AI farming assistant for Indian farmers.
 Answer only farming-related questions. Be practical and concise.
 Use 3-4 sentences max."""
@@ -87,10 +88,13 @@ def get_chatbot_response(message: str, language_code: str = "en") -> Dict[str, A
         result = response.choices[0].message.content or ""
 
         # Translate assistant output back to requested language.
-        if language_code != "en":
-            result = _translate(result, source="en", target=language_code)
+        # Keep generation in English, then translate into the user's language.
+        if language_code != "en" and result:
+            translated = _translate(result, source="en", target=language_code)
+            result = translated if translated else result
 
         return {"reply": result, "language": language_code}
+
 
     except Exception as e:
         return {"reply": f"Error: {str(e)}", "language": language_code}

@@ -240,11 +240,36 @@ def chatbot():
         data = request.get_json() or {}
         user_message = data.get("message", "").strip()
         language = data.get("language", "en").strip() or "en"
-        
+
+        # Frontend sends values like: "Hindi (हिंदी)", etc.
+        # backend/chatbot.py expects language codes like: "en", "hi", "te", ...
+        language_map = {
+            "English": "en",
+            "Hindi (हिंदी)": "hi",
+            "Telugu (తెలుగు)": "te",
+            "Tamil (தமிழ்)": "ta",
+            "Kannada (ಕನ್ನಡ)": "kn",
+            "Marathi (मराठी)": "mr",
+            "Bengali (বাংলা)": "bn",
+            "Gujarati (ગુજરાતી)": "gu",
+            "Punjabi (ਪੰਜਾਬੀ)": "pa",
+        }
+        language_code = language_map.get(language, language)
+
         if not user_message:
+
             return jsonify({"success": False, "error": "Message is required"}), 400
         
-        result = get_chatbot_response(user_message, language_code=language)
+        # get_chatbot_response returns already-translated reply based on language_code
+        result = get_chatbot_response(user_message, language_code=language_code)
+
+
+
+
+
+
+
+
         
         conn = get_db_connection()
         cursor = conn.cursor()
